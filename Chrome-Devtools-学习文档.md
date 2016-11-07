@@ -20,5 +20,27 @@
 ![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/authoring&development-snippets_run.png)    
      
 - 如果你想在控制台中，执行 snippet 的一些特殊行中的代码，你可以在编辑器中选中这些代码，然后右键，选择 "Evaluate in Console" 选项来进行执行。键盘上的快捷键是 Ctrl + Shift + E。      
-![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/authoring&development-snippets_evaluate.png)
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/authoring&development-snippets_evaluate.png)     
 
+
+## Console 控制台
+#### 清除历史信息：   
+- 在控制台中右键或者按住 Ctrl 点击然后从上下文菜单中选择 Clear Console；
+- shell 提示符中输入 clear() 命令行 API；
+- 在 Javascript 中执行 console.clear() 调用控制台 API；
+- 使用键盘快捷键 Cmd + K,^ + L(Mac)Ctrl + L（ Linux 和 Windows ）。
+ 
+#### 错误和警告
+- 错误和警告就跟一般的日志信息的显示一样。不同的地方在于 error() 和 warn() 通过它们自己样式来吸引注意力。console.error() 方法展示的是一个红色的图标并且伴有红色的信息文字。console.warn() 方法展示的是黄色的图标和黄色的信息文字；
+- **使用 error() 方法：**    
+`function connectToServer() {`
+    `console.error("Error: %s (%i)", "Server is  not responding",500);`
+`}`
+`connectToServer();`   
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-error-server-not-resp.png)     
+   
+- **使用warn()方法：**
+`if(a.childNodes.length < 3 ) {`
+    `console.warn('Warning! Too few nodes (%d)', a.childNodes.length);`
+`}`    
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-warning-too-few-nodes.png)
