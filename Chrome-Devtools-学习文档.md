@@ -54,4 +54,16 @@
 ** %c:**	通过第二个参数来申请一个 CSS 风格的输出字符串     
 代码示例：                
 `console.log("%cThis will be formatted with large, blue text", "color: blue; font-size: x-large");`   
-![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-format-string.png)
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-format-string.png)     
+
+#### 技巧和窍门   
+- **编写多行指令**    
+当你进入控制台的多行编写模式时，你可以像标准文字编辑器那样使用文本块。`Shift + Enter` 允许你从控制台进入多行模式。    
+- **打开settings**    
+在开发者工具上，你可以使用 ? 来打开通用设置     
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/tips-and-tricks-image_14.png)     
+- **通过控制台使用元素**     
+选择一个元素然后在控制台中输出 $0，它将会使用脚本来执行。如果在这个页面上已经有 jQuery 对象，你可以使用 $($0) 来重新选择这个页面上的元素。      
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/tips-and-tricks-image_15.png)      
+
+
