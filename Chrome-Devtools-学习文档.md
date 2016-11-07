@@ -43,4 +43,15 @@
 `if(a.childNodes.length < 3 ) {`
     `console.warn('Warning! Too few nodes (%d)', a.childNodes.length);`
 `}`    
-![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-warning-too-few-nodes.png)
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-warning-too-few-nodes.png)    
+
+- **console.table()方法：**       
+代码示例：   
+`console.table([{a:1, b:2, c:3}, {a:"foo", b:false, c:undefined}]);`    
+`console.table([[1,2,3], [2,3,4]]);`      
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-table-arrays.png)    
+- **使用 CSS 样式来更改控制台输出形式 ：**         
+** %c:**	通过第二个参数来申请一个 CSS 风格的输出字符串     
+代码示例：                
+`console.log("%cThis will be formatted with large, blue text", "color: blue; font-size: x-large");`   
+![](http://wiki.jikexueyuan.com/project/chrome-devtools/images/using-the-console-format-string.png)
