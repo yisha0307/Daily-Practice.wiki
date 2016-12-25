@@ -93,3 +93,53 @@ class Example extends React.Component{
 ReactDOM.render(<Example name='esha' />,document.getElementById('example'));
 ```
 
+###4、React中父组件和子组件如何进行通信    
+1）如果是父组件改变子组件的状态，比较简单，用props，详见解释1；    
+2）如果是子组件想改变父组件的状态，需要用到回调函数，如下：
+```
+var MyContainer = React.createClass({
+  getInitialState: function(){
+    return {
+      checked: false
+    };
+  },
+//这个是重点，用一个onChildChanged把回调函数传下去
+  onChildChanged: function(newState){
+    this.setState({
+      checked:newState
+    });
+  },
+  render:function(){
+    var isChecked = this.state.checked? 'yes':'no';
+    return(
+    <div>
+        <div>Are you checked: {isChecked}</div>
+        <ToggleButton text ='Toggle me' initialChecked = {this.state.checked} callbackParent ={this.onChildChanged}/>
+//这边还是使用props,子组件可以使用this.props.callbackParent来调用这个函数
+        </div>);
+  }
+});
+
+var ToggleButton = React.createClass({
+  getInitialState: function(){
+    return{
+      checked: this.props.initialChecked
+    };
+  },
+  onTextChange:function(){
+    var newState = !this.state.checked;
+    this.setState({
+      checked: newState
+    });
+    this.props.callbackParent(newState);   //这句把state换掉，同时父组件里也会换
+  },
+  render: function(){
+    var text = this.props.text;
+    var checked = this.state.checked;
+    return(
+    <label>{text}: <input type='checkbox' checked = {checked} onChange ={this.onTextChange} /></label>);
+  }
+});
+
+ReactDOM.render(<MyContainer />,document.body);
+```
